@@ -1,10 +1,10 @@
-# Egg Timer — Wear OS
+# egg, exactly. — Wear OS
 
-Planned Wear OS variant of my egg timer series. This repository is a placeholder: no code has been written yet.
+Standalone Kotlin and Jetpack Compose for Wear OS watch app from my "egg, exactly." timer series.
 
 ## Status
 
-Planned — this repository is a placeholder with standard scaffolding only. No code yet.
+Implemented with a pure-Kotlin timer engine, Wear OS Compose UI for round and square watch faces, foreground service with vibration and notification alerts, JUnit unit tests, and GitHub Actions CI. Build from source and sideload via `adb` (not published on Google Play).
 
 ## Pages
 

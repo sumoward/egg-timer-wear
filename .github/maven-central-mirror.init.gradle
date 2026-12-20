@@ -1,0 +1,11 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+gradle.beforeSettings { settings ->
+    [settings.pluginManagement.repositories, settings.dependencyResolutionManagement.repositories].each { repos ->
+        repos.withType(MavenArtifactRepository).configureEach { repository ->
+            if (repository.url?.host == 'repo.maven.apache.org') {
+                repository.setUrl('https://maven-central.storage-download.googleapis.com/maven2')
+            }
+        }
+    }
+}

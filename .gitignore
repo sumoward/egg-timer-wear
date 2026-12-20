@@ -1,0 +1,16 @@
+# Gradle & build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Local environment / IDE files
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+captures/
+.cxx/
+*.hprof
+*.log
