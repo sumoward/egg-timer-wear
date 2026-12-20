@@ -1,7 +1,9 @@
 package com.sumoward.eggtimer.wear
 
 import android.content.Context
+import android.media.AudioAttributes
 import android.os.Build
+import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -21,7 +23,20 @@ internal class WearAlertController(context: Context) {
         val v = vibrator ?: return
         if (!v.hasVibrator()) return
         val effect = VibrationEffect.createWaveform(VibrationPatterns.timingsFor(phase), 0)
-        v.vibrate(effect)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val attrs = VibrationAttributes.Builder()
+                .setUsage(VibrationAttributes.USAGE_ALARM)
+                .build()
+            v.vibrate(effect, attrs)
+        } else {
+            @Suppress("DEPRECATION")
+            val attrs = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_ALARM)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
+            @Suppress("DEPRECATION")
+            v.vibrate(effect, attrs)
+        }
         activePhase = phase
     }
 
