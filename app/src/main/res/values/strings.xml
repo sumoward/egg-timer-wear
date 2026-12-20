@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">egg, exactly.</string>
+    <string name="preset_header">egg, exactly.</string>
+    <string name="preset_hint">Large, fridge-cold eggs into gentle boil</string>
+
+    <string name="preset_soft">Soft · 6 min</string>
+    <string name="preset_soft_desc">Runny &amp; golden</string>
+    <string name="preset_medium">Medium · 8 min</string>
+    <string name="preset_medium_desc">Jammy centre</string>
+    <string name="preset_hard">Hard · 11 min</string>
+    <string name="preset_hard_desc">Firm all the way</string>
+
+    <string name="phase_soft_cook">Soft · Cooking</string>
+    <string name="phase_medium_cook">Medium · Cooking</string>
+    <string name="phase_hard_cook">Hard · Cooking</string>
+    <string name="phase_ice_bath">Ice bath</string>
+    <string name="status_paused">Paused</string>
+
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_stop_alert">Stop alert</string>
+    <string name="action_start_ice_bath">2-min ice bath</string>
+    <string name="action_skip_ice_bath">Done</string>
+    <string name="action_cook_another">Cook another</string>
+
+    <string name="cook_done_title">Eggs cooked!</string>
+    <string name="cook_done_hint">Move to ice water, then tap to start the 2-min bath.</string>
+    <string name="ice_bath_done_title">Ice bath done!</string>
+    <string name="ice_bath_done_hint">Ready to peel and enjoy.</string>
+
+    <string name="countdown_channel">Running timer</string>
+    <string name="done_channel">Timer finished</string>
+    <string name="notif_cook_running">Keep a gentle boil.</string>
+    <string name="notif_ice_running">Cooling in ice water.</string>
+    <string name="notif_paused">Paused at %1$s</string>
+    <string name="countdown_accessible">%1$d minutes %2$d seconds remaining</string>
+</resources>
