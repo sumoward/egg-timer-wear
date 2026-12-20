@@ -1,9 +1,13 @@
 package com.sumoward.eggtimer.wear
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -82,6 +86,7 @@ class MainActivity : ComponentActivity() {
                     onReset = { TimerService.reset(this) },
                     onStopAlert = { TimerService.stopAlert(this) },
                     onDismissCompletion = { TimerService.dismissCompletion(this) },
+                    onOpenPrivacy = ::openPrivacyPolicy,
                 )
             }
         }
@@ -90,6 +95,14 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         TimerService.restore(this)
+    }
+
+    private fun openPrivacyPolicy() {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://sumoward.github.io/egg-timer-site/privacy.html")))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.privacy_browser_unavailable, Toast.LENGTH_SHORT).show()
+        }
     }
 }
 
@@ -130,6 +143,7 @@ private fun WearEggTimerApp(
     onReset: () -> Unit,
     onStopAlert: () -> Unit,
     onDismissCompletion: () -> Unit,
+    onOpenPrivacy: () -> Unit,
 ) {
     Box(
         modifier = Modifier
@@ -137,7 +151,7 @@ private fun WearEggTimerApp(
             .background(Color.Black),
     ) {
         when {
-            timer == null -> PresetPickerScreen(onSelect = onStartCook)
+            timer == null -> PresetPickerScreen(onSelect = onStartCook, onOpenPrivacy = onOpenPrivacy)
             timer.isActive -> ActiveCountdownScreen(
                 timer = timer,
                 onPause = onPause,
@@ -155,7 +169,7 @@ private fun WearEggTimerApp(
 }
 
 @Composable
-private fun PresetPickerScreen(onSelect: (Preset) -> Unit) {
+private fun PresetPickerScreen(onSelect: (Preset) -> Unit, onOpenPrivacy: () -> Unit) {
     val listState = rememberScalingLazyListState()
     Scaffold(
         timeText = { TimeText(modifier = Modifier.scrollAway(listState)) },
@@ -213,6 +227,12 @@ private fun PresetPickerScreen(onSelect: (Preset) -> Unit) {
                     color = MaterialTheme.colors.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+            item {
+                CompactChip(
+                    onClick = onOpenPrivacy,
+                    label = { Text(stringResource(R.string.privacy)) },
                 )
             }
         }
