@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">egg, exactly.</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_browser_unavailable">No browser is installed on this watch.</string>
     <string name="preset_header">egg, exactly.</string>
     <string name="preset_hint">Large, fridge-cold eggs into gentle boil</string>
 
