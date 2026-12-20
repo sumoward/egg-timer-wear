@@ -1,17 +1,11 @@
-# AI Lessons Learned — egg-timer-wear
+# AI Lessons Learned — Egg, exactly — Wear OS
 
-## What helped
+## Reusing Android code did not make Wear Compose identical
 
-- **Reusing proven conventions from `egg-timer-android`**: Inspecting my existing Android phone app first saved a lot of guesswork around Gradle Kotlin DSL setup, version catalogs (`gradle/libs.versions.toml`), Android SDK installation in GitHub Actions, and the `.github/maven-central-mirror.init.gradle` workaround for Maven Central rate limits.
-- **Keeping the timer engine pure Kotlin**: Separating `Timer`, `Preset`, `Phase`, `formatCountdown`, `restoreElapsedDeadline`, and `VibrationPatterns` from Android `Service` and `Vibrator` APIs meant I could verify every state transition (360/480/660 s presets, explicit user-started 120 s ice bath, pause/resume without drift, same-boot clock-change immunity, and reboot restoration) with fast JVM JUnit tests without needing an emulator.
-- **Checking Wear Compose API signatures directly**: `androidx.wear.compose.material.CircularProgressIndicator` takes a `Float` `progress` parameter rather than Material 3's `() -> Float` lambda. Catching that upfront avoided a compile-fix loop.
+The agent reused Gradle conventions and the Maven Central mirror workaround from the phone app, but checked the Wear Compose API: its progress indicator takes a `Float`, unlike the Material 3 lambda variant. The original build also surfaced the `kotlinOptions` deprecation. Separating pure timer logic kept the JUnit feedback loop independent of a watch.
 
-## What did not / limitations
+## A passing build cannot feel a vibration
 
-- **No Wear OS emulator image on the build VM**: Only a phone `google_apis` Android 35 system image was pre-installed, so I could not capture a genuine Wear OS watch screenshot or test haptic vibration on a watch device. Rather than faking a screenshot or claiming hardware verification, I documented this honestly in the README.
-- **Gradle deprecation warnings**: The first build flagged `kotlinOptions` as deprecated in favour of `kotlin { compilerOptions { ... } }`. Running `assembleDebug` and `lint` locally made it easy to spot and clean up before opening the PR.
+The final [PR #1](https://github.com/sumoward/egg-timer-wear/pull/1) passed tests, debug build and lint, and Devin Review reported no findings. A follow-up commit still marked completion vibrations with `USAGE_ALARM` to address Battery Saver behavior, using `VibrationAttributes` on newer Android releases and `AudioAttributes` on older ones.
 
-## What I would do differently next time
-
-- Add a Wear OS Compose UI preview screenshot test (for example via Roborazzi or Paparazzi) so CI can render round and square watch face snapshots on headless Linux without requiring a full Wear OS emulator.
-- Test on a physical Wear OS watch to verify haptic vibration intensity, rotary crown scrolling on `ScalingLazyColumn`, and Always-On Display / ambient transitions in real kitchen conditions.
+Only a phone system image was available to the build agent. Neither the CI build nor the vibration pattern tests verified haptic strength, ambient transitions, or actual delivery in Battery Saver/Do Not Disturb on a Wear OS watch.
